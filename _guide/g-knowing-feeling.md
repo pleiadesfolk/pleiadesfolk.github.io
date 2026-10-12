@@ -63,7 +63,7 @@ You have feelings, even though you don’t know them. They can burn. They can st
 
 And that is inherently dangerous perhaps. You might find yourself able to keep working despite the loss of someone or something important to you. You might use work as a way to avoid processing some of the emotions you’re feeling, even. (Which is bad!)
 
-But your body is also inherently affected by your emotions. You might feel worn out. You might have parts of you in the background holding their emotion, desperate to express them, and that might feel like a leaden weight in your chess, perhaps.
+But your body is also inherently affected by your emotions. You might feel worn out. You might have parts of you in the background holding their emotion, desperate to express them, and that might feel like a leaden weight in your chest, perhaps.
 
 So it’s perhaps important to have someone to talk to from the outside. Asking someone that you trust might be something that feels risky at first, but they can help you notice the physical cues that you might have subconsciously exhibited. As the <span class="sitelen">󱤟</span> Sky System tells us:
 
