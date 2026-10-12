@@ -4103,7 +4103,7 @@
                 t = e.attr("href").split("#")[0];
                 var n = k.resolve(window.location.pathname, t);
                 return window.location.pathname == n
-            }), w.length > 1 ? i.scroll(f) : C = w.first()
+            }), w.length > 1 ? r().scroll(f) : C = w.first()
         }
 
         function g(e) {
@@ -4138,9 +4138,9 @@
             T.ajaxSetup({
                 cache: !1
             }), history.replaceState({
-                path: window.location.href
+                path: window.location.pathname + window.location.search + window.location.hash
             }, ""), window.onpopstate = function(e) {
-                if (null !== e.state) return p(e.state.path, !1)
+                return p(null !== e.state ? e.state.path : window.location.pathname + window.location.hash, !1)
             }, T(document).on("click", ".navigation-prev", v), T(document).on("click", ".navigation-next", v), T(document).on("click", ".summary [data-path] a", v), T(document).on("click", ".page-inner a", v), T(window).resize(h), d(!1)
         }
         var w, C, T = e("jquery"),

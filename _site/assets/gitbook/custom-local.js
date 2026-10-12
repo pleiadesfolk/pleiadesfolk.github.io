@@ -52,8 +52,11 @@ function initHeadingAnchors() {
         a.appendChild(icon);
         a.addEventListener('click', function(e) {
             e.preventDefault();
-            var url = window.location.origin + window.location.pathname + '#' + heading.id;
-            history.pushState(null, '', '#' + heading.id);
+            // Keep the theme's .page-inner link handler from pushing a second entry
+            e.stopPropagation();
+            var path = window.location.pathname + '#' + heading.id;
+            var url = window.location.origin + path;
+            history.pushState({ path: path }, '', path);
             if (navigator.clipboard) {
                 navigator.clipboard.writeText(url).then(function() {
                     a.classList.add('copied');
