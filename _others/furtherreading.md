@@ -60,7 +60,7 @@ By Four and Twenty, this guide from the early 2000s answers some questions about
 
 LB has a many-selved book scans and PDF hoard, and most of them are digital! If you want to take a look at historical mentions of plurality, this is where to start. 
 
-<a href="https://healthymultiplicity.com/loonybrain/Info/BookDump.html/" style="font-family: 'IBM Plex Sans', sans-serif; font-weight: 600; font-size: 1em; text-align: center; text-decoration:none; padding: 0.5em 1em; border: 1px solid var(--button-blue, #6b9eea); border-radius: 10px; color: var(--button-blue, #6b9eea); width:100%; display: block; margin: auto;">LB's Book Scans</a>
+<a href="https://healthymultiplicity.com/loonybrain/Info/BookDump.html" style="font-family: 'IBM Plex Sans', sans-serif; font-weight: 600; font-size: 1em; text-align: center; text-decoration:none; padding: 0.5em 1em; border: 1px solid var(--button-blue, #6b9eea); border-radius: 10px; color: var(--button-blue, #6b9eea); width:100%; display: block; margin: auto;">LB's Book Scans</a>
 
 ***
 
