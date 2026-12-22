@@ -8,6 +8,7 @@ gem 'jekyll-seo-tag'
 gem 'jekyll-feed'
 gem 'jekyll-readme-index'
 gem 'jemoji'
+gem 'jekyll-relative-links'
 gem 'webrick'
 
 # gem "rails"

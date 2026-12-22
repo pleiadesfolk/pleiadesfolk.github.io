@@ -86,3 +86,9 @@ plugins:
   - jekyll-seo-tag
   - jekyll-readme-index
   - jemoji
+  - jekyll-relative-links
+
+# Turns links to .md files (as Obsidian writes them) into the pages' real URLs.
+relative_links:
+  enabled: true
+  collections: true
