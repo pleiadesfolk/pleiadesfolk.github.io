@@ -53,6 +53,25 @@ body {
     height: 40px;
     margin: 0;
   }
+
+  // Opens/closes the sidebar (see SiteChrome.tsx). Phones have no sidebar.
+  .sidebar-toggle {
+    display: flex;
+    align-items: center;
+    height: $barHeight;
+    margin-left: -8px;
+    padding: 0 15px 0 8px;
+    border: none;
+    background: none;
+    color: #333333;
+    cursor: pointer;
+    &:hover {
+      color: #000000;
+    }
+    @media all and ($mobile) {
+      display: none;
+    }
+  }
 }
 
 // ---- Page grid: sidebar flush left, like the handbook ----
@@ -132,6 +151,43 @@ body {
           padding: 0;
         }
       }
+    }
+  }
+}
+
+// ---- Collapsible sidebar ----
+// The sidebar keeps its width and slides out while its column shrinks to 0.
+@media all and not ($mobile) {
+  .page > #quartz-body {
+    transition: grid-template-columns 250ms ease;
+
+    .sidebar.left {
+      width: $sidebarWidth;
+      transition:
+        transform 250ms ease,
+        visibility 250ms;
+    }
+  }
+
+  :root[data-sidebar="closed"] .page > #quartz-body {
+    @media all and ($desktop) {
+      grid-template-columns: 0px minmax(0, 1fr) 260px;
+    }
+    @media all and ($tablet) {
+      grid-template-columns: 0px minmax(0, 1fr);
+    }
+
+    .sidebar.left {
+      transform: translateX(-100%);
+      // Also takes its links out of the tab order.
+      visibility: hidden;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .page > #quartz-body,
+    .page > #quartz-body .sidebar.left {
+      transition: none;
     }
   }
 }

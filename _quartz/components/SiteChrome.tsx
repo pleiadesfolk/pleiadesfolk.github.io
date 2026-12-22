@@ -14,15 +14,54 @@ try {
   quartzVersion = "v" + JSON.parse(readFileSync(join(process.cwd(), "package.json"), "utf8")).version
 } catch {}
 
-// The gradient bar along the top of every page, like the main site's header.
+// Sidebar open/closed state, remembered per browser like on the main site. It
+// lives on <html> so it survives Quartz's in-page navigation; the styles in
+// custom.scss react to it. This part runs before the page draws, so a closed
+// sidebar doesn't flash open.
+const sidebarBeforeLoad = `
+try {
+  if (localStorage.getItem("notes-sidebar") === "closed") {
+    document.documentElement.setAttribute("data-sidebar", "closed")
+  }
+} catch {}
+`
+
+const sidebarAfterLoad = `
+const root = document.documentElement
+const isClosed = () => root.getAttribute("data-sidebar") === "closed"
+const syncButton = () => {
+  document.querySelector(".sidebar-toggle")?.setAttribute("aria-expanded", String(!isClosed()))
+}
+document.addEventListener("click", (event) => {
+  if (!event.target.closest?.(".sidebar-toggle")) return
+  const next = isClosed() ? "open" : "closed"
+  root.setAttribute("data-sidebar", next)
+  try {
+    localStorage.setItem("notes-sidebar", next)
+  } catch {}
+  syncButton()
+})
+document.addEventListener("nav", syncButton)
+syncButton()
+`
+
+// The gradient bar along the top of every page, like the main site's header,
+// with the button that opens and closes the sidebar.
 export const SiteBar = (() => {
   const Bar: QuartzComponent = (_props: QuartzComponentProps) => (
     <div class="site-bar">
+      <button type="button" class="sidebar-toggle" aria-label="Sidebar" aria-expanded="true">
+        <svg viewBox="0 0 14 14" width="14" height="14" fill="currentColor" aria-hidden="true">
+          <path d="M1 2h12v2H1zM1 6h12v2H1zM1 10h12v2H1z" />
+        </svg>
+      </button>
       <a href={MAIN_SITE + "/"} class="site-bar-logo" aria-label="The Constant Companions Handbook">
         <img src={MAIN_SITE + "/assets/gitbook/symbols/lipu-linluwi.svg"} alt="" height={40} />
       </a>
     </div>
   )
+  Bar.beforeDOMLoaded = sidebarBeforeLoad
+  Bar.afterDOMLoaded = sidebarAfterLoad
   return Bar
 }) satisfies QuartzComponentConstructor
 
