@@ -13,8 +13,8 @@
             <div class="search-noresults">
                 <section class="normal markdown-section">
 					{% if page.title and page.hide_title != true %}
-   					 <h1 id="{{ page.id }}">{{ page.title | escape }}</h1>
    					 {% if page.collection == "guide" or page.collection == "essays" %}{% include reading-time.html %}{% endif %}
+   					 <h1 id="{{ page.id }}">{{ page.title | escape }}</h1>
 					{% else %}
   					 <br>
 					{% endif %}

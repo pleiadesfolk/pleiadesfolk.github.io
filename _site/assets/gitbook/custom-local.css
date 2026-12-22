@@ -434,10 +434,22 @@
     font-style: normal;
 }
 
-/* Word count and read time under guide and essay titles */
+/* Word count and read time: a pill above guide and essay titles */
 .markdown-section .reading-time {
-    font-size: 0.85em;
-    opacity: 0.75;
+    width: fit-content;
+    margin: 0 0 16px;
+    padding: 10px 15px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #99E2FF, #F6F6F6, #FF99B3);
+    color: #333333;
+    font-size: .8em;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+/* Flipped in dark mode, like the header bar */
+.book.color-theme-2 .markdown-section .reading-time {
+    background: linear-gradient(90deg, #FF99B3, #F6F6F6, #99E2FF);
 }
 
 .markdown-section h2 {
@@ -603,3 +615,140 @@ a:has(.logo) {
     opacity: 1;
 }
 
+/* ---- Sidebar navigation ---- */
+
+.book .book-summary,
+.book .book-summary input {
+    font-family: 'IBM Plex Sans', sans-serif;
+}
+
+/* Everything except the current page is regular weight, including on hover */
+.book .book-summary ul.summary li:not(.active) > a,
+.book .book-summary ul.summary li:not(.active) > a:hover,
+.book .book-summary ul.summary li:not(.active) > span {
+    font-weight: 400;
+}
+
+.book .book-summary #book-search-input input::placeholder {
+    color: #c4c4c4;
+    opacity: 1;
+}
+
+/* Light mode: the current page is bold rather than blue */
+.book:not(.color-theme-2) .book-summary ul.summary li a,
+.book:not(.color-theme-2) .book-summary ul.summary li span {
+    color: #222222;
+}
+
+.book:not(.color-theme-2) .book-summary ul.summary li.chapter.active > a {
+    color: #000000;
+    font-weight: 800;
+}
+
+.book:not(.color-theme-2) .book-summary ul.summary li.header {
+    color: #595959;
+}
+
+.book:not(.color-theme-2) .book-summary ul.summary li.divider {
+    background: rgba(0, 0, 0, 0.25);
+}
+
+/* Dark mode: neutral greys, replacing the theme's blue-tinted ones */
+.book.color-theme-2 .book-summary {
+    background: #444444;
+}
+
+.book.color-theme-2 .book-summary ul.summary li a,
+.book.color-theme-2 .book-summary ul.summary li span {
+    color: #f6f6f6;
+}
+
+.book.color-theme-2 .book-summary ul.summary li.active > a,
+.book.color-theme-2 .book-summary ul.summary li a:hover {
+    color: #ffffff;
+    background: #222222;
+}
+
+.book.color-theme-2 .book-summary ul.summary li.header {
+    color: #d4d4d4;
+}
+
+.book.color-theme-2 .book-summary ul.summary li.divider {
+    background: #8a8a8a;
+}
+
+/* ---- Home page banner on windows wider than the artwork (1366px), or short, wide ones ----
+   The lighthouse scene is normally as wide as the banner, so in these shapes it
+   grew too big: the hills covered the title and the lighthouse was cut off.
+   Here it's sized by the window's height instead, with the lighthouse at the
+   right edge of the text, and CCH-LH-landscape.svg carries its hills on to both sides. */
+@media (min-width: 1367px), (min-aspect-ratio: 2/1) {
+    .cloudPane {
+        --scene-height: calc(var(--banner-height, 50vh) * 1.1);
+        --unit: calc(var(--scene-height) / 768); /* one unit of the artwork */
+        /* Right edge of the text column below (740px of text, centred) */
+        --text-right: min(50% + 370px, 100% - 30px);
+        /* The lighthouse (78 units either side of its middle) and the stars
+           (1.13 scenes wide) end at that edge. The title starts 370px left of the
+           middle and is about 30vh wide, so in tall windows max() moves them
+           right just enough to clear it. */
+        --lighthouse-x: max(var(--text-right) - 78 * var(--unit), 50% - 370px + 42vh);
+        --stars-x: max(var(--text-right) - 1.13 * var(--scene-height), 50% - 370px + 32vh); /* left edge */
+    }
+
+    .cloudPane .lh-img,
+    .cloudPane .lh-stars {
+        position: absolute;
+        right: auto;
+        bottom: -3px; /* hides a hairline gap at some sizes */
+        width: calc(1366 * var(--unit));
+        height: var(--scene-height);
+        max-width: none;
+    }
+
+    /* The lighthouse is 1221.59 units into its artwork; the stars start at 138 */
+    .cloudPane .lh-img {
+        left: calc(var(--lighthouse-x) - 1221.59 * var(--unit));
+    }
+
+    .cloudPane .lh-stars {
+        left: calc(var(--stars-x) - 138 * var(--unit));
+    }
+
+    .cloudPane::after {
+        content: '';
+        position: absolute;
+        left: calc(var(--lighthouse-x) - 5921.59 * var(--unit)); /* 4700 + 1221.59 */
+        bottom: -3px;
+        z-index: 10;
+        width: calc(10500 * var(--unit));
+        height: calc(200 * var(--unit));
+        background: url('images/CCH-LH-landscape.svg') center / 100% 100% no-repeat;
+    }
+}
+
+/* The banner heading is sized by the window's height (6.5vh), which made it small
+   in short, wide windows. Here it's at least 42px, with the line above it in
+   proportion, and the banner is at least 275px tall so the heading always fits. */
+@media (min-width: 1367px) {
+    .lighthouse-viewport {
+        --banner-height: max(50vh, 275px);
+        --heading-size: max(6.5vh, 42px);
+    }
+
+    .lighthouse-viewport,
+    .lighthouse-viewport .cloudPane {
+        height: var(--banner-height);
+    }
+
+    .cloudPane .index-heading,
+    .cloudPane .index-heading-front {
+        font-size: var(--heading-size);
+        line-height: calc(var(--heading-size) * 5.5 / 6.5);
+    }
+
+    .cloudPane .index-subheading,
+    .cloudPane .index-subheading-front {
+        font-size: calc(var(--heading-size) * 2.5 / 6.5);
+    }
+}

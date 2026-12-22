@@ -1,5 +1,5 @@
 {%- comment -%}
-  Word count and read time, shown under the title of guide and essay pages.
+  Word count and read time, shown above the title of guide and essay pages.
   Read time assumes 200 words a minute, rounded up.
 {%- endcomment -%}
 {%- assign words = content | replace: "</p>", "</p> " | strip_html | number_of_words -%}
