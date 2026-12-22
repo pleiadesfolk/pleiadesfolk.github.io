@@ -288,11 +288,38 @@ textarea.tk-textarea { min-height: 15em; resize: vertical; }
 
 <script src="/assets/js/fontkit.umd.min.js"></script>
 <script src="/assets/js/pdf-lib.min.js"></script>
-<script src="/assets/js/toolkit-draw.js"></script>
+<script src="/assets/js/toolkit-draw.js?v=2"></script>
+<script src="/assets/js/toolkit-limits.js?v=2"></script>
 <script>
 function val(id) {
   const el = document.getElementById(id);
-  return el ? el.value.trim() : '';
+  if (!el) return '';
+  enforceLimit(el);
+  return el.value.trim();
+}
+
+// Everything typed into the form, as it goes onto the zine pages
+function zineData() {
+  const contacts = [
+    [val('contact1-name'), val('contact1-how')],
+    [val('contact2-name'), val('contact2-how')],
+    [val('contact3-name'), val('contact3-how')],
+  ].filter(([n]) => n).map(([n, h]) => h ? n + ' — ' + h : n).join('\n');
+
+  const page6 = [contacts, val('page6-script')].filter(Boolean).join('\n\n');
+
+  return {
+    ownerName: val('owner-name'),
+    scaleLabels: [0,1,2,3,4,5,6,7,8,9,10].map(n => val('scale-' + n)),
+    pages: {
+      // The PDF has these two the other way round from the form
+      3: val('page4'), // warning signs
+      4: val('page3'), // what gives me hope
+      5: val('page5'),
+      6: page6,
+      7: val('page7'),
+    },
+  };
 }
 
 async function handleExport() {
@@ -301,25 +328,10 @@ async function handleExport() {
   btn.textContent = 'Generating…';
 
   try {
-    const contacts = [
-      [val('contact1-name'), val('contact1-how')],
-      [val('contact2-name'), val('contact2-how')],
-      [val('contact3-name'), val('contact3-how')],
-    ].filter(([n]) => n).map(([n, h]) => h ? n + ' — ' + h : n).join('\n');
-
-    const page6 = [contacts, val('page6-script')].filter(Boolean).join('\n\n');
-
-    await generateZine('sish', {
-      ownerName: val('owner-name'),
-      scaleLabels: [0,1,2,3,4,5,6,7,8,9,10].map(n => val('scale-' + n)),
-      pages: {
-        3: val('page3'),
-        4: val('page4'),
-        5: val('page5'),
-        6: page6,
-        7: val('page7'),
-      },
-    });
+    const data = zineData();
+    if (linesCutOff(data) > 0 &&
+        !confirm("Some of your answers are too long for the page, so the end will be cut off in the PDF. Export anyway?")) return;
+    await generateZine('sish', data);
   } finally {
     btn.disabled = false;
     btn.textContent = 'Export zine';
@@ -335,26 +347,5 @@ window.addEventListener('beforeunload', e => {
     e.preventDefault();
     e.returnValue = '';
   }
-});
-
-document.querySelectorAll('[maxlength]').forEach(el => {
-  const container = el.closest('.tk-inputs') || el.parentElement;
-  let warn = container.querySelector(':scope > .char-warning');
-  if (!warn) {
-    warn = document.createElement('div');
-    warn.className = 'char-warning';
-    warn.style.display = 'none';
-    container.appendChild(warn);
-  }
-  el.addEventListener('input', () => {
-    const atLimit = Array.from(container.querySelectorAll('[maxlength]'))
-      .find(f => f.value.length >= f.maxLength);
-    if (atLimit) {
-      warn.textContent = `Exceeded ${atLimit.maxLength} characters. Sorry, but any longer, and your text will be cropped on the output pdf!`;
-      warn.style.display = 'flex';
-    } else {
-      warn.style.display = 'none';
-    }
-  });
 });
 </script>

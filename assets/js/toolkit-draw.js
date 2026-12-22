@@ -211,11 +211,16 @@ async function loadFonts(pdfDoc) {
 const OWNER_NAME_X  = 9.5;     // mm from panel left
 const OWNER_NAME_Y  = 85;    // mm from panel top
 const OWNER_NAME_PT = 12;
+const OWNER_MAX_LINES = 3;
+
+function ownerLines(name) {
+  const maxWidthPt = (TK.W - OWNER_NAME_X - TK.M) * PT;
+  return wrapText(null, breakLongWords(name.trim(), 22), OWNER_NAME_PT, maxWidthPt);
+}
 
 function drawCoverOverlay(page, fonts, ownerName, tf) {
   if (!ownerName || !ownerName.trim()) return;
-  const maxWidthPt = (TK.W - OWNER_NAME_X - TK.M) * PT;
-  const lines = wrapText(fonts.regular, ownerName.trim(), OWNER_NAME_PT, maxWidthPt);
+  const lines = ownerLines(ownerName).slice(0, OWNER_MAX_LINES);
   drawLines(page, tf, fonts.regular, lines, OWNER_NAME_X, OWNER_NAME_Y,
             OWNER_NAME_PT, COLOR.text, OWNER_NAME_PT * 1.25);
 }
@@ -226,15 +231,19 @@ const SCALE_ROW_H     = 7.4;   // mm between bars
 const SCALE_LABEL_X   = 18.5;  // mm: label starts after the number + color column
 const SCALE_LABEL_W   = 45.6;  // mm: max label width (right padding ~5mm)
 const SCALE_LABEL_PT  = 7.5;
+const SCALE_MAX_LINES = Math.floor(SCALE_ROW_H / (SCALE_LABEL_PT * 1.25 / PT));
+
+function scaleLines(label) {
+  return wrapText(null, breakLongWords(label.trim(), 27), SCALE_LABEL_PT, SCALE_LABEL_W * PT);
+}
 
 function drawScaleOverlay(page, fonts, scaleLabels, tf) {
   if (!scaleLabels) return;
   scaleLabels.forEach((label, n) => {
     if (!label || !label.trim()) return;
     const ly    = SCALE_START_Y + n * SCALE_ROW_H + SCALE_ROW_H * 0.5;
-    const lines   = wrapText(fonts.regular, breakLongWords(label.trim(), 34), SCALE_LABEL_PT, SCALE_LABEL_W * PT);
-    const maxRows = Math.floor(SCALE_ROW_H / (SCALE_LABEL_PT * 1.25 / PT));
-    drawLines(page, tf, fonts.regular, lines.slice(0, maxRows),
+    const lines = scaleLines(label);
+    drawLines(page, tf, fonts.regular, lines.slice(0, SCALE_MAX_LINES),
               SCALE_LABEL_X, ly, SCALE_LABEL_PT, COLOR.text, SCALE_LABEL_PT * 1.25);
   });
 }
@@ -244,16 +253,29 @@ const PROMPT_START_X  = 7.5;  // mm from panel left (TK.M - 2.5)
 const PROMPT_START_Y  = 36;   // mm from panel top where user text begins
 const PROMPT_MAX_Y    = 95;   // mm — stop here to avoid running off-panel
 const PROMPT_FONT_PT  = 8;
+const PROMPT_LINE_PT  = PROMPT_FONT_PT * 1.25;
+const PROMPT_MAX_LINES = Math.floor((PROMPT_MAX_Y - PROMPT_START_Y) / (PROMPT_LINE_PT / PT));
+
+function promptLines(text) {
+  return wrapText(null, breakLongWords(text.trim(), 33), PROMPT_FONT_PT, 59 * PT);
+}
 
 function drawPromptOverlay(page, fonts, userText, tf) {
   if (!userText || !userText.trim()) return;
 
-  const maxWidthPt = 59 * PT;
-  const lineHeight = PROMPT_FONT_PT * 1.25;  // points
-  const lines      = wrapText(fonts.regular, breakLongWords(userText.trim(), 45), PROMPT_FONT_PT, maxWidthPt);
-  const maxLines   = Math.floor((PROMPT_MAX_Y - PROMPT_START_Y) / (lineHeight / PT));
-  drawLines(page, tf, fonts.regular, lines.slice(0, maxLines),
-            PROMPT_START_X, PROMPT_START_Y, PROMPT_FONT_PT, COLOR.text, lineHeight);
+  drawLines(page, tf, fonts.regular, promptLines(userText).slice(0, PROMPT_MAX_LINES),
+            PROMPT_START_X, PROMPT_START_Y, PROMPT_FONT_PT, COLOR.text, PROMPT_LINE_PT);
+}
+
+// ─── Fit check ────────────────────────────────────────────────────────────────
+// How many lines of the answers would be cut off. 0 means everything fits.
+// Uses the same wrapping as the drawing code above; data is as for generateZine.
+function linesCutOff(data) {
+  const over = (lines, max) => Math.max(0, lines.length - max);
+  let n = over(ownerLines(data.ownerName || ''), OWNER_MAX_LINES);
+  (data.scaleLabels || []).forEach(l => { n += over(scaleLines(l || ''), SCALE_MAX_LINES); });
+  Object.values(data.pages || {}).forEach(t => { n += over(promptLines(t || ''), PROMPT_MAX_LINES); });
+  return n;
 }
 
 // ─── Main export ──────────────────────────────────────────────────────────────

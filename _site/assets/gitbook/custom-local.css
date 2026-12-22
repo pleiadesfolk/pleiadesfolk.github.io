@@ -752,3 +752,223 @@ a:has(.logo) {
         font-size: calc(var(--heading-size) * 2.5 / 6.5);
     }
 }
+
+/* ---- /lyra-nem banner on the same wide windows ----
+   As on the home page, the scene is sized by the banner's height instead of its
+   width. It's in the middle of the banner, the telescope points up at Lyra, and
+   lyra-landscape.svg carries the ground on to both sides. */
+.ly-landscape {
+    display: none;
+}
+
+@media (min-width: 1367px), (min-aspect-ratio: 2/1) {
+    .ly-starfield {
+        --banner-height: 60vh;
+        --scene-height: calc(var(--banner-height) * 1.25);
+        --unit: calc(var(--scene-height) / 768); /* one unit of the artwork */
+        /* Where the chairs start. The constellation's middle is 0.51 banners right of
+           this, so it lands in the middle of the page, with Lyra and the telescope */
+        --chairs-x: calc(50% - 0.51 * var(--banner-height));
+        --scene-x: calc(var(--chairs-x) - 275 * var(--unit)); /* the chairs start at 275 */
+        height: var(--banner-height);
+        /* Same colours as before. The glow stays behind the chairs and telescope, and
+           is sized by the banner so it doesn't swell on very wide screens */
+        background:
+            linear-gradient(#333, #333) bottom / 100% 6px no-repeat, /* stops the glow showing as a line at the bottom edge */
+            radial-gradient(circle at calc(var(--chairs-x) + 0.3 * var(--banner-height)) 115%, #dbd9c2, #264563 calc(0.65 * var(--banner-height)), #2d3c42 calc(1.3 * var(--banner-height)), #333333);
+    }
+
+    .ly-starfield .starfield-img {
+        left: var(--scene-x);
+        bottom: -3px; /* hides a hairline gap at some sizes */
+        width: calc(1366 * var(--unit));
+        height: var(--scene-height);
+        max-width: none;
+    }
+
+    .ly-starfield .starfield-lyra-const {
+        left: calc(var(--chairs-x) - 0.44 * var(--banner-height));
+        width: auto;
+        height: calc(1.15 * var(--banner-height));
+        max-width: none;
+    }
+
+    .ly-landscape {
+        display: block;
+        position: absolute;
+        left: calc(var(--scene-x) - 5000 * var(--unit));
+        bottom: -3px;
+        z-index: 10;
+        width: calc(12000 * var(--unit));
+        max-width: none;
+        height: calc(200 * var(--unit));
+    }
+}
+
+@media (min-width: 1367px) {
+    .ly-starfield {
+        --banner-height: max(60vh, 275px);
+    }
+}
+
+/* ---- Guide and essay banner on the same wide windows ----
+   The scene is sized by the banner's height, so the girl and fox always fit, and the
+   girl ends at the right edge of the text. The ground is the same curve as on
+   /lyra-nem, so lyra-landscape.svg carries it on here too, behind the figures. */
+.starfield-landscape {
+    display: none;
+}
+
+@media (min-width: 1367px), (min-aspect-ratio: 2/1) {
+    .starfield {
+        --banner-height: 40vh;
+        --scene-height: calc(var(--banner-height) * 2.05);
+        --unit: calc(var(--scene-height) / 768); /* one unit of the artwork */
+        /* Right edge of the text column below (740px of text, centred) */
+        --text-right: min(50% + 370px, 100% - 30px);
+        --scene-x: calc(var(--text-right) - 997 * var(--unit)); /* the girl ends at 997 */
+        height: var(--banner-height);
+        /* Same colours as before. The glow stays behind the figures so they stand out,
+           and is sized by the banner so it doesn't swell on very wide screens */
+        background:
+            linear-gradient(#333, #333) bottom / 100% 6px no-repeat, /* stops the glow showing as a line at the bottom edge */
+            radial-gradient(circle at calc(var(--text-right) - 0.45 * var(--banner-height)) 130%, #fff6d5, #c5bf9f calc(0.65 * var(--banner-height)), #264563 calc(1.3 * var(--banner-height)), #2d3c42 calc(1.95 * var(--banner-height)), #333333);
+    }
+
+    .starfield .starfield-img {
+        left: var(--scene-x);
+        bottom: -3px;
+        width: calc(1369.87 * var(--unit));
+        height: var(--scene-height);
+        max-width: none;
+    }
+
+    /* Offsets line the curve up with the one in fox-w-girl.svg (1.93 right, 41.83 down) */
+    .starfield-landscape {
+        display: block;
+        position: absolute;
+        left: calc(var(--scene-x) - 4998.07 * var(--unit));
+        bottom: calc(-3px - 41.83 * var(--unit));
+        z-index: 9;
+        width: calc(12000 * var(--unit));
+        max-width: none;
+        height: calc(200 * var(--unit));
+    }
+}
+
+@media (min-width: 1367px) {
+    .starfield {
+        --banner-height: max(40vh, 260px);
+    }
+}
+
+/* Header buttons: dark in both modes so they show up on the pastel bar. The theme
+   has them pale grey in light mode, and #fffff5 on hover in dark mode. */
+.book .book-header .btn {
+    color: #3b3f54;
+}
+
+.book .book-header .btn:hover,
+.book.color-theme-2 .book-header .btn:hover {
+    color: #222222;
+}
+
+/* ---- Light mode: warm cream page ----
+   The theme's white and cool greys, replaced with warm ones to match. :where() keeps
+   these at the theme's own priority, so pages with their own colours still win. */
+.book {
+    --button-blue: #6b9eea; /* link buttons, also used in the pages' own styles */
+}
+
+.book:not(.color-theme-2) {
+    --page-bg: #fffaf4;
+    --page-tint: #fef4e9;   /* code, alternate table rows */
+    --page-line: #e8cba9;   /* rules and table borders */
+    --nav-bg: #fef6ed;
+    --link-blue: #2c629b;
+    --button-blue: var(--link-blue);
+}
+
+.book:not(.color-theme-2),
+.book:not(.color-theme-2) .book-body {
+    background: var(--page-bg);
+}
+
+/* Sidebar */
+.book:not(.color-theme-2) .book-summary {
+    background: var(--nav-bg);
+    border-right-color: var(--page-line);
+}
+
+.book:not(.color-theme-2) .book-summary ul.summary li.header {
+    color: #66513d;
+}
+
+.book:not(.color-theme-2) .book-summary ul.summary li.divider {
+    background: #cbb091;
+}
+
+/* Header bar and reading-time pill: the middle of the gradient matches the page */
+.book:not(.color-theme-2) .book-body .book-header,
+.book:not(.color-theme-2) .markdown-section .reading-time {
+    background-image: linear-gradient(90deg, #99E2FF, var(--page-bg), #FF99B3);
+}
+
+/* Page contents */
+:where(.book:not(.color-theme-2)) .markdown-section hr {
+    background-color: var(--page-line);
+}
+
+:where(.book:not(.color-theme-2)) .markdown-section h6 {
+    color: #6e5a47;
+}
+
+:where(.book:not(.color-theme-2)) .markdown-section pre,
+:where(.book:not(.color-theme-2)) .markdown-section code {
+    background-color: var(--page-tint);
+}
+
+:where(.book:not(.color-theme-2)) .markdown-section table td,
+:where(.book:not(.color-theme-2)) .markdown-section table th {
+    border-color: var(--page-line);
+}
+
+:where(.book:not(.color-theme-2)) .markdown-section table tr {
+    background-color: var(--page-bg);
+    border-top-color: var(--page-line);
+}
+
+:where(.book:not(.color-theme-2)) .markdown-section table tr:nth-child(2n) {
+    background-color: var(--page-tint);
+}
+
+/* The theme's link blue, a little deeper so it reads clearly on the page colour */
+:where(.book:not(.color-theme-2)) .markdown-section a {
+    color: var(--link-blue);
+}
+
+/* Next/Previous buttons: the same deeper blue as the links */
+.book:not(.color-theme-2) .page-nav,
+.book:not(.color-theme-2) .page-nav-btn {
+    border-color: var(--link-blue);
+}
+
+.book:not(.color-theme-2) .page-nav-btn {
+    color: var(--link-blue) !important;
+}
+
+.book:not(.color-theme-2) .page-nav-btn:hover {
+    background-color: var(--link-blue) !important;
+    color: var(--page-bg) !important;
+    opacity: 1;
+}
+
+/* Content advisories: the grey-beige box, warmed to match */
+:where(.book:not(.color-theme-2)) .markdown-section blockquote.block-warning {
+    background-color: #f7e0ba;
+}
+
+/* Danger boxes: a lighter pink, so links and text read clearly */
+:where(.book:not(.color-theme-2)) .markdown-section blockquote.block-danger {
+    background-color: #f9dbe4;
+}

@@ -23,4 +23,4 @@
 
 </div>
 
-<a href="https://example.com" style="font-family: 'IBM Plex Sans', sans-serif; font-weight: 600; font-size: 1em; text-align: center; text-decoration:none; padding: 0.5em 1em; border: 1px solid #6b9eea; border-radius: 10px; color: #6b9eea; width:100%; display: block; margin: auto;">Link button</a>
+<a href="https://example.com" style="font-family: 'IBM Plex Sans', sans-serif; font-weight: 600; font-size: 1em; text-align: center; text-decoration:none; padding: 0.5em 1em; border: 1px solid var(--button-blue, #6b9eea); border-radius: 10px; color: var(--button-blue, #6b9eea); width:100%; display: block; margin: auto;">Link button</a>
