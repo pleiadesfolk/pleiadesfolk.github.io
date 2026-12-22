@@ -22,7 +22,7 @@ We eventually settled on Apple’s Journal app — there’s Shortcuts you can p
 
 Despite SimplyPlural’s untimely end, there are still a lot of online apps and tools you can use to track who’s around, who’s fronting, and communicate between you and your headmates.
 
-More have also popped up in SimplyPlural’s wake. SimplyPlural and its successors (see the directory [Project 4 Plurals](https://p4p.crd.co/), which we link in the sidebar) operate on rather similar principles, but whether you’re looking for a space where you can talk to the others, or looking for a SimplyPlural replacement, it’s important to keep in mind some things in your search.
+More have also popped up in SimplyPlural’s wake. SimplyPlural and its successors operate on rather similar principles, but whether you’re looking for a space where you can talk to the others, or looking for a SimplyPlural replacement, it’s important to keep in mind some things in your search.
 
 ### Privacy
 
@@ -62,7 +62,7 @@ With that, we review some apps you can use for intra-system/inter-selves communi
 
 ### Antar
 
-Inspired by the work of Richard Schwartz (yeah, the guy who made IFS a thing), Antar is an app that allows you to talk to your different “subpersonalities” to “see complex issues from different perspectives”. You log “personas” and make session-based chats based on their profile, and provides a biometric app-lock feature, [according to Projects 4 Plurals](https://p4p.crd.co/#antar). Antar however does not have a PIN app-lock.
+Inspired by the work of Richard Schwartz (yeah, the guy who made IFS a thing), Antar is an app that allows you to talk to your different “subpersonalities” to “see complex issues from different perspectives”. You log “personas” and make session-based chats based on their profile, and provides a biometric app-lock feature, according to Project 4 Plurals. Antar however does not have a PIN app-lock.
 
 Data is encrypted and doesn’t leave the app (i.e. it’s stored locally) unless you wish to back them up.
 
@@ -86,7 +86,7 @@ We (the <span class="sitelen">󱤟</span> Pleiadesfolk) used this briefly before
 
 Part of the reason why we made the jump from TwiNote to SimplyPlural was because you had to manually add each user, and as we started to increase in size and discover new parts, TwiNote became impossible for us to use.
 
-If you’re someone who frequently used Twitter to yap about your day (like us, circa 2011-2018), TwiNote might be for you. You can even post photos and videos and do up fake Twitter user profiles for yourselves. [Project 4 Plurals describes it as](https://p4p.crd.co/#twinote) “your plurality's own social network.”
+If you’re someone who frequently used Twitter to yap about your day (like us, circa 2011-2018), TwiNote might be for you. You can even post photos and videos and do up fake Twitter user profiles for yourselves. Project 4 Plurals described it as “your plurality's own social network.”
 
 You can lock the app with a passcode. In addition, you can export data as a .csv format with a subscription, or download a backup (which you can import back into TwiNote) for free with a Google Account.
 

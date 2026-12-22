@@ -66,11 +66,11 @@ LB has a many-selved book scans and PDF hoard, and most of them are digital! If 
 
 <span class="hidden-script-h2">Apps and tools</span> 
 
-**Project 4 Plurals**
+**Lighthouse**
 
-This is a relatively new list of apps and toolkits compiled after SimplyPlural announced that it'll stop operating in June. 
+An offline journalling tool for systems. 
 
-<a href="https://p4p.crd.co/#" style="font-family: 'IBM Plex Sans', sans-serif; font-weight: 600; font-size: 1em; text-align: center; text-decoration:none; padding: 0.5em 1em; border: 1px solid #6b9eea; border-radius: 10px; color: #6b9eea; width:100%; display: block; margin: auto;">Project 4 Plurals</a>
+<a href="https://www.writelighthouse.com/" style="font-family: 'IBM Plex Sans', sans-serif; font-weight: 600; font-size: 1em; text-align: center; text-decoration:none; padding: 0.5em 1em; border: 1px solid #6b9eea; border-radius: 10px; color: #6b9eea; width:100%; display: block; margin: auto;">Lighthouse</a>
 
 **SimplyPlural alternatives masterlist**
 

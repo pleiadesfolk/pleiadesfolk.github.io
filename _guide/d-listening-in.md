@@ -116,7 +116,7 @@ Sometimes you can chart your system using photographs or handwriting – you mig
 
 <p>So now that you’ve understood how your mind stores information, you can start imagining the space you want to inhabit. Focus on the senses that come easiest to you. This might be touch (textures, weights, shape), smell, space (where a thing is in relation to another), emotion (warm, happy or cold, desolate) or narrative (textspace, audio chatter). 
 
-The <span class="sitelen">󱤟</span> Sky System says:</p>
+The <span class="sitelen">󱤟</span> Amalthea System says:</p>
 
 > Imagine the space you want to inhabit with your headmates (or whatever term you use for them, that's just ours). What is the floor made of? The walls? What sounds does the environment outside make?
 > <br><br>

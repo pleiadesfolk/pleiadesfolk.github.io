@@ -106,7 +106,7 @@ A short example of how this might seem like, from the <span class="sitelen">󱤟
 
 > I’m typing into this document, feeling the clicks of the keyboard under my fingers. I take a sip of my coffee, and it’s fairly bitter with a sour afternote at the end. It’s too late for us to be drinking coffee.
 > <br><br>
-> My name is <span class="sitelen">󱤎</span> Caitlyn Ellis, and now I’m going to step back, perhaps. I glance at our system map in our room, and think about who I can reach out toward for this exercise.
+> My name is <span class="sitelen">󱤎</span> Cynthia Ellis, and now I’m going to step back, perhaps. I glance at our system map in our room, and think about who I can reach out toward for this exercise.
 > <br><br>
 > These fingers are just expressing my thoughts now, and they are mere vehicles for me to continue this statement.
 > <br><br>
@@ -114,7 +114,7 @@ A short example of how this might seem like, from the <span class="sitelen">󱤟
 > <br><br>
 > <span class="sitelen">󱤎</span> Kimberly has golden flecks in her irises, and short brown hair. She’s slightly younger, and I reach for her thought, her form. I feel her make contact. She’s a little reluctant at first, but I explain that this is for an exercise.
 > <br><br>
-> Why I’m being chosen to do this, I’m a little unsure. But now I realise I have to put this text into a separate line. I feel <span class="sitelen">󱤎</span> Caitlyn move back — she’s still aware of what I’m saying, but she’s letting me say it. There’s a tension she’s been holding, and I let that go.
+> Why I’m being chosen to do this, I’m a little unsure. But now I realise I have to put this text into a separate line. I feel <span class="sitelen">󱤎</span> Cynthia move back — she’s still aware of what I’m saying, but she’s letting me say it. There’s a tension she’s been holding, and I let that go.
 > <br><br>
 > I take a sip of my coffee again. It’s a bit too diluted for my taste, and I don’t sense much except for its bitter after note.
 > <br><br>
