@@ -434,6 +434,12 @@
     font-style: normal;
 }
 
+/* Word count and read time under guide and essay titles */
+.markdown-section .reading-time {
+    font-size: 0.85em;
+    opacity: 0.75;
+}
+
 .markdown-section h2 {
     font-family: 'Old Standard TT', serif;
     font-size: 3em;

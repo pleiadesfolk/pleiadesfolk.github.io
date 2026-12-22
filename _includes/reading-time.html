@@ -1,0 +1,12 @@
+{%- comment -%}
+  Word count and read time, shown under the title of guide and essay pages.
+  Read time assumes 200 words a minute, rounded up.
+{%- endcomment -%}
+{%- assign words = content | replace: "</p>", "</p> " | strip_html | number_of_words -%}
+{%- assign minutes = words | plus: 199 | divided_by: 200 | at_least: 1 -%}
+{%- assign thousands = words | divided_by: 1000 -%}
+{%- if thousands > 0 -%}
+  {%- assign rest = words | modulo: 1000 | prepend: "000" | slice: -3, 3 -%}
+  {%- assign words = thousands | append: "," | append: rest -%}
+{%- endif -%}
+<p class="reading-time">{{ words }} words · {{ minutes }} min read</p>

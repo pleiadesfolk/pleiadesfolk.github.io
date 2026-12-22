@@ -46,6 +46,8 @@ You are part of that strand, dear reader, and you, with your presence, will weav
 
 It is our fervent wish that if you ever find yourself here, that you take a moment to think about the people you might have lost. Take a moment to reflect on them. Scroll up, perhaps. Watch the meteors for a bit. Sit here with the stars. And we hope you can keep the people you've lost in your memory, just as we have kept Lyra Nem's in ours. 
 
+<img src="/assets/media/lyra-linluwi.png" style="width:90%; display: block; margin: 50px auto 50px;" alt="A screenshot of three messages on Discord: (i) You are one of the thread and all are welcome here (ii) I recently started thinking about The Thread as something we communally weave together and it was kinda soothing to me falling asleep (iii) Every one of us brings a small strand and we all build something beautiful" >
+
 <p title="Keep loving! Keep weaving! Let's build a beautiful world together!"><em>o, awen olin! o, awen linluwi! mi ale pali e ma pona!</em></p> 
 
 Never stop loving. Never stop weaving. And together, we can build something beautiful.
