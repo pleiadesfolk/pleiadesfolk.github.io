@@ -63,6 +63,10 @@ jobs:
         working-directory: .quartz-src
         run: |
           npm ci
+          # The theme set in _quartz/quartz.config.yaml must be installed before
+          # the build; Quartz otherwise installs it mid-build and then can't
+          # load it on Linux. If you change the theme there, change it here too.
+          npm install --no-save @quartz-themes/default@1.0.1
           npx quartz plugin install --from-config
           npx quartz build -o ../_site/notes
           rm -f ../_site/notes/CNAME
