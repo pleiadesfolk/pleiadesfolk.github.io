@@ -61,5 +61,7 @@ May Lyra walk in dreams.
 <a href="https://trans-moonbeam.neocities.org/posts/234-07-24-Adieu-cher.e-ami.e" style="font-family: 'IBM Plex Sans', sans-serif; font-weight: 600; font-size: 1em; text-align: center; text-decoration:none; padding: 0.5em 1em; border: 1px solid #6b9eea; border-radius: 10px; color: #6b9eea; width:70%; display: block; margin: auto;">The Trans Moonbeams' memorial for Lyra</a>
 
 <a href="https://subshellhound.nekoweb.org/in-memoriam/lyra.html" style="font-family: 'IBM Plex Sans', sans-serif; font-weight: 600; font-size: 1em; text-align: center; text-decoration:none; padding: 0.5em 1em; border: 1px solid #6b9eea; border-radius: 10px; color: #6b9eea; width:70%; display: block; margin: auto;">The Amalthea System's memorial for Lyra</a>
+
 <a href="https://tdor.translivesmatter.info/reports/2026/04/02/lyra-nem_moscow-russia_940e33c8" style="font-family: 'IBM Plex Sans', sans-serif; font-weight: 600; font-size: 1em; text-align: center; text-decoration:none; padding: 0.5em 1em; border: 1px solid #6b9eea; border-radius: 10px; color: #6b9eea; width:70%; display: block; margin: auto;">Lyra Nem on tdor.translivesmatter.info</a>
+
 <a href="/" style="font-family: 'IBM Plex Sans', sans-serif; font-weight: 600; font-size: 1em; text-align: center;text-decoration:none; padding: 0.5em 1em; border: 1px solid #6b9eea; border-radius: 10px; color: #6b9eea; width:70%; display: block; margin: auto;">Return to the Handbook</a>
