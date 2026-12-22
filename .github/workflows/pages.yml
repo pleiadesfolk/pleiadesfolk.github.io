@@ -1,0 +1,82 @@
+# Builds the whole site and publishes it to GitHub Pages:
+#   - the Jekyll site            -> plurality.systems/
+#   - the Obsidian vault (notes/) via Quartz -> plurality.systems/notes/
+#
+# One-time setup: repo Settings -> Pages -> Source -> "GitHub Actions".
+
+name: Build and deploy site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  # The Quartz version this site is built with. To upgrade, change this to a
+  # newer commit from https://github.com/jackyzha0/quartz/commits/v5 and check
+  # that the build still passes.
+  QUARTZ_REF: 97a2d05f80c4c50534959b1d0d41cc4b3895625e
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # ---- Jekyll: main site ----
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.4"
+          bundler-cache: true
+      - name: Build Jekyll site
+        run: bundle exec jekyll build
+        env:
+          JEKYLL_ENV: production
+
+      # ---- Quartz: notes/ vault ----
+      - name: Get Quartz
+        uses: actions/checkout@v4
+        with:
+          repository: jackyzha0/quartz
+          ref: ${{ env.QUARTZ_REF }}
+          path: .quartz-src
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: .quartz-src/package-lock.json
+      - name: Add vault and config to Quartz
+        run: |
+          rm -rf .quartz-src/content
+          cp -R notes .quartz-src/content
+          cp _quartz/quartz.config.yaml .quartz-src/quartz.config.yaml
+      - name: Build Quartz site into _site/notes
+        working-directory: .quartz-src
+        run: |
+          npm ci
+          npx quartz plugin install --from-config
+          npx quartz build -o ../_site/notes
+          rm -f ../_site/notes/CNAME
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

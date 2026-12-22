@@ -24,3 +24,8 @@ node_modules
 # Claude
 .claude/
 
+# Obsidian (per-device UI state, changes constantly)
+.obsidian/workspace*.json
+.obsidian/cache
+.trash/
+

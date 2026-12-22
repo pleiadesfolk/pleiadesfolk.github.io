@@ -52,6 +52,8 @@ defaults:
       
 exclude:
   - _drafts
+  - notes        # Obsidian vault, built separately by Quartz (see .github/workflows/pages.yml)
+  - _quartz      # Quartz config used by that workflow
 
 collections:
   guide:
