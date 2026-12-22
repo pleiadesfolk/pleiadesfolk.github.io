@@ -1,0 +1,262 @@
+@use "./variables.scss" as *;
+
+// Styles that make /notes/ match the main site (assets/gitbook/custom.css).
+// Copied over Quartz's quartz/styles/custom.scss by .github/workflows/pages.yml.
+
+$barHeight: 50px;
+$sidebarWidth: 300px;
+
+:root {
+  --sb-bg: #f0f0f0;
+  --sb-text: #364149;
+  --sb-active: #008cff;
+  --sb-active-bg: transparent;
+  --sb-muted: #939da3;
+  --sb-divider: rgba(0, 0, 0, 0.07);
+  --bar-gradient: linear-gradient(90deg, #99e2ff, #f6f6f6, #ff99b3);
+  --quote-bg: #d9d5c9;
+}
+
+:root[saved-theme="dark"] {
+  --sb-bg: #171717;
+  --sb-text: #c1c6d7;
+  --sb-active: #f4f4f5;
+  --sb-active-bg: #252737;
+  --sb-muted: #939da3;
+  --sb-divider: #595c69;
+  --bar-gradient: linear-gradient(90deg, #ff99b3, #f6f6f6, #99e2ff);
+}
+
+body {
+  padding-top: $barHeight;
+}
+
+// ---- Top gradient bar ----
+.site-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: $barHeight;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  background-image: var(--bar-gradient);
+
+  .site-bar-logo {
+    display: flex;
+    background: none;
+    padding: 0;
+  }
+  img {
+    height: 40px;
+    margin: 0;
+  }
+}
+
+// ---- Page grid: sidebar flush left, like the handbook ----
+.page {
+  max-width: none;
+
+  & > #quartz-body {
+    column-gap: 0;
+
+    @media all and ($desktop) {
+      grid-template-columns: $sidebarWidth minmax(0, 1fr) 260px;
+    }
+    @media all and ($tablet) {
+      grid-template-columns: $sidebarWidth minmax(0, 1fr);
+      padding: 0;
+    }
+
+    .center,
+    footer {
+      max-width: 800px;
+      min-width: 0;
+      box-sizing: border-box;
+      padding: 0 30px;
+      margin-left: auto;
+      margin-right: auto;
+      @media all and ($mobile) {
+        padding: 0;
+      }
+    }
+
+    .page-header {
+      margin-top: 2rem;
+    }
+
+    .sidebar {
+      @media all and not ($mobile) {
+        top: $barHeight;
+        height: calc(100vh - #{$barHeight});
+        padding-top: 1.5rem;
+      }
+    }
+
+    .sidebar.right {
+      padding-top: 2rem;
+      // Below desktop width, backlinks sit under the article: line them up with it.
+      @media all and not ($desktop) {
+        max-width: 800px;
+        box-sizing: border-box;
+        padding: 0 30px;
+        margin: 0 auto;
+      }
+      @media all and ($mobile) {
+        padding: 0;
+      }
+    }
+
+    // ---- Left sidebar ----
+    .sidebar.left {
+      background: var(--sb-bg);
+      color: var(--sb-text);
+      padding: 1.5rem 0 1rem;
+      gap: 0.8rem;
+      overflow-y: auto;
+
+      & > * {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+
+      @media all and ($mobile) {
+        position: initial;
+        height: unset;
+        background: none;
+        padding: 1rem 0 0;
+        overflow: visible;
+        & > * {
+          padding: 0;
+        }
+      }
+    }
+  }
+}
+
+// Link back to the handbook, like the top item of the main sidebar.
+.site-home {
+  display: block;
+  color: var(--sb-text);
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.35;
+  padding: 10px 0 18px 17px;
+  border-bottom: 1.5px solid var(--sb-divider);
+  background: none;
+  &:hover {
+    color: var(--sb-active);
+  }
+}
+
+.page-title {
+  font-family: "Story Script", var(--headerFont);
+  font-weight: 400;
+  font-size: 2.2rem;
+  margin: 0;
+  a {
+    color: var(--sb-text);
+  }
+}
+
+// Explorer, styled like the handbook's chapter list.
+.explorer {
+  .explorer-toggle.desktop-explorer h2 {
+    font-family: var(--bodyFont);
+    text-transform: uppercase;
+    font-weight: 400;
+    font-size: 14px;
+    letter-spacing: 0.2px;
+    color: var(--sb-muted);
+  }
+  ul li a,
+  ul li button .folder-title {
+    color: var(--sb-text);
+    font-weight: 600;
+    font-size: 14px;
+  }
+  ul li a.active {
+    color: var(--sb-active);
+    background: var(--sb-active-bg);
+  }
+}
+
+// Disclaimer + credit, at the bottom of the sidebar.
+.site-disclaimer {
+  margin-top: auto;
+  padding: 2rem 18px 0;
+  font-size: 0.7rem;
+  line-height: 1.5;
+  text-transform: lowercase;
+  color: var(--sb-muted);
+
+  p {
+    margin: 0 0 0.8em;
+    color: inherit;
+    line-height: inherit;
+    font-size: inherit;
+  }
+  strong {
+    color: var(--sb-muted);
+  }
+  .site-credit {
+    text-transform: none;
+    margin-top: 1.2em;
+  }
+  a {
+    color: var(--sb-muted);
+    text-decoration: underline;
+    background: none;
+    padding: 0;
+  }
+}
+
+.mobile-only .site-disclaimer {
+  margin: 3rem 0 2rem;
+  padding: 1rem 0 0;
+  border-top: 1.5px solid var(--lightgray);
+}
+
+// ---- Article ----
+.article-title {
+  font-family: "Story Script", var(--headerFont);
+  font-weight: 400;
+  font-size: 48px;
+  line-height: 1.2;
+  margin: 1rem 0 1.5rem;
+}
+
+article {
+  font-size: 16px;
+  line-height: 1.7;
+
+  h2,
+  h3,
+  h4 {
+    font-weight: 400;
+  }
+
+  // Links: underlined, normal weight, no highlight box (as on the handbook).
+  a.external,
+  a.internal {
+    font-weight: inherit;
+    text-decoration: underline;
+    background: none;
+    padding: 0;
+  }
+
+  blockquote:not(.callout) {
+    margin: 1rem 0;
+    padding: 12px 16px;
+    border-left: 4px solid #ffc733;
+    background: var(--quote-bg);
+    color: #333333;
+    p,
+    strong {
+      margin: 0;
+      color: #333333;
+    }
+  }
+}

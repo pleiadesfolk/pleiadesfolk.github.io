@@ -4,8 +4,7 @@ configuration:
   pageTitleSuffix: ""
   enableSPA: true
   enablePopovers: true
-  analytics:
-    provider: plausible
+  analytics: null
   locale: en-US
   baseUrl: plurality.systems/notes
   ignorePatterns:
@@ -17,30 +16,31 @@ configuration:
     fontOrigin: googleFonts
     cdnCaching: true
     typography:
-      header: Schibsted Grotesk
-      body: Source Sans Pro
+      header: Old Standard TT
+      body: IBM Plex Sans
       code: IBM Plex Mono
     colors:
+      # Matched to the main site (assets/gitbook/custom.css)
       lightMode:
-        light: "#faf8f8"
-        lightgray: "#e5e5e5"
-        gray: "#b8b8b8"
-        darkgray: "#4e4e4e"
-        dark: "#2b2b2b"
-        secondary: "#284b63"
-        tertiary: "#84a59d"
-        highlight: rgba(143, 159, 169, 0.15)
-        textHighlight: "#fff23688"
+        light: "#ffffff"
+        lightgray: "#e6e6e6"
+        gray: "#939da3"
+        darkgray: "#333333"
+        dark: "#333333"
+        secondary: "#4183c4"
+        tertiary: "#008cff"
+        highlight: rgba(65, 131, 196, 0.12)
+        textHighlight: "#ff99b388"
       darkMode:
-        light: "#161618"
-        lightgray: "#393639"
-        gray: "#646464"
-        darkgray: "#d4d4d4"
-        dark: "#ebebec"
-        secondary: "#7b97aa"
-        tertiary: "#84a59d"
-        highlight: rgba(143, 159, 169, 0.15)
-        textHighlight: "#b3aa0288"
+        light: "#333333"
+        lightgray: "#595c69"
+        gray: "#939da3"
+        darkgray: "#f6f6f6"
+        dark: "#f6f6f6"
+        secondary: "#75adff"
+        tertiary: "#99e2ff"
+        highlight: rgba(117, 173, 255, 0.15)
+        textHighlight: "#99e2ff55"
 plugins:
   - source: "@quartz-community/created-modified-date"
     enabled: true
@@ -109,10 +109,27 @@ plugins:
   - source: "@quartz-community/roam"
     enabled: false
     order: 92
+  # Fonts from the main site: Story Script for titles, Old Standard TT for
+  # headings, IBM Plex Sans for text.
   - source: "@quartz-community/quartz-fonts"
     enabled: true
+    options:
+      fontOrigin: googleFonts
+      useThemeFonts: false
+      title: Story Script
+      h1: Story Script
+      header: Old Standard TT
+      body:
+        name: IBM Plex Sans
+        weights: [400, 600, 700]
+        includeItalic: true
+      interface:
+        name: IBM Plex Sans
+        weights: [400, 600]
+      code: IBM Plex Mono
+  # Off: its Obsidian-style theme overrides the site colours set above.
   - source: "@quartz-themes/core"
-    enabled: true
+    enabled: false
     options:
       theme: default
       mode: both
@@ -142,8 +159,8 @@ plugins:
   - source: "@quartz-community/content-index"
     enabled: true
     options:
-      enableSiteMap: true
-      enableRSS: true
+      enableSiteMap: false
+      enableRSS: false
   - source: "@quartz-community/favicon"
     enabled: true
   - source: "@quartz-community/og-image"
@@ -164,7 +181,7 @@ plugins:
       position: left
       priority: 50
   - source: "@quartz-community/graph"
-    enabled: true
+    enabled: false
     layout:
       position: right
       priority: 10
@@ -227,12 +244,12 @@ plugins:
     layout:
       position: afterBody
       priority: 10
+  # Off: the "Created with Quartz" credit is shown in the sidebar under the
+  # disclaimer instead (see _quartz/components/SiteChrome.tsx).
   - source: "@quartz-community/footer"
-    enabled: true
+    enabled: false
     options:
-      links:
-        GitHub: https://github.com/jackyzha0/quartz
-        Discord Community: https://discord.gg/cRFFHYye7t
+      links: {}
     layout:
       position: footer
       priority: 50
