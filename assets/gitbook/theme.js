@@ -3904,7 +3904,8 @@
         function r() {
             s.init(), i.init(), o.init(), a.init(), u.createButton({
                 index: 0,
-                icon: "fa fa-align-justify",
+                icon: "fa fa-navicon",
+                className: "js-sidebar-toggle",
                 onClick: function(e) {
                     e.preventDefault(), s.toggle()
                 }

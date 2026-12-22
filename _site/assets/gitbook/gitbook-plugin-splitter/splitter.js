@@ -47,7 +47,7 @@ require(['gitbook', 'jQuery'], function (gitbook, $) {
 			var isGreaterThanEqualGitbookV2_5 = !Boolean($('.toggle-summary').length);
 
 			var $toggleSummary = isGreaterThanEqualGitbookV2_5
-				? $('.fa.fa-align-justify').parent() : $('.toggle-summary');
+				? $('.js-sidebar-toggle') : $('.toggle-summary');
 
 			$toggleSummary.on('click', function () {
 
