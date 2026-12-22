@@ -141,12 +141,14 @@ plugins:
     enabled: true
     options: {}
     order: 45
+  # Password barrier: the deploy adds a password to every note (see
+  # _quartz/add-password.py). Unlisted, so titles stay hidden until unlocked.
   - source: "@quartz-community/encrypted-pages"
     enabled: true
     options:
       iterations: 600000
       passwordField: password
-      unlistWhenEncrypted: false
+      unlistWhenEncrypted: true
       outputPath: static/encryptedContentIndex.json
   - source: "@quartz-community/stacked-pages"
     enabled: false
@@ -244,8 +246,8 @@ plugins:
     layout:
       position: afterBody
       priority: 10
-  # Off: the "Created with Quartz" credit is shown in the sidebar under the
-  # disclaimer instead (see _quartz/components/SiteChrome.tsx).
+  # Off: the "Created with Quartz" credit is shown at the bottom of the
+  # sidebar instead (see _quartz/components/SiteChrome.tsx).
   - source: "@quartz-community/footer"
     enabled: false
     options:

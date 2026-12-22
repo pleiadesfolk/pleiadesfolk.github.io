@@ -183,27 +183,19 @@ body {
   }
 }
 
-// Disclaimer + credit, at the bottom of the sidebar.
-.site-disclaimer {
+// "Created with Quartz" credit, at the bottom of the sidebar.
+.site-credit {
   margin-top: auto;
   padding: 2rem 18px 0;
   font-size: 0.7rem;
   line-height: 1.5;
-  text-transform: lowercase;
   color: var(--sb-muted);
 
   p {
-    margin: 0 0 0.8em;
+    margin: 0;
     color: inherit;
     line-height: inherit;
     font-size: inherit;
-  }
-  strong {
-    color: var(--sb-muted);
-  }
-  .site-credit {
-    text-transform: none;
-    margin-top: 1.2em;
   }
   a {
     color: var(--sb-muted);
@@ -213,7 +205,7 @@ body {
   }
 }
 
-.mobile-only .site-disclaimer {
+.mobile-only .site-credit {
   margin: 3rem 0 2rem;
   padding: 1rem 0 0;
   border-top: 1.5px solid var(--lightgray);

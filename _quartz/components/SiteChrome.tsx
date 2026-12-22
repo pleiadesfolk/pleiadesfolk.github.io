@@ -36,28 +36,15 @@ export const SiteHome = (() => {
   return Home
 }) satisfies QuartzComponentConstructor
 
-// The main site's sidebar disclaimer, with the Quartz credit line under it.
-export const SiteDisclaimer = (() => {
-  const Disclaimer: QuartzComponent = (_props: QuartzComponentProps) => (
-    <div class="site-disclaimer">
+// The "Created with Quartz" credit line, at the bottom of the sidebar.
+export const SiteCredit = (() => {
+  const Credit: QuartzComponent = (_props: QuartzComponentProps) => (
+    <div class="site-credit">
       <p>
-        <strong>disclaimer</strong>
-        <br />
-        the content on this site is written for informational and community purposes only. nothing
-        here constitutes medical advice, diagnosis, or treatment. plurality and dissociative
-        experiences vary widely between different beings and individuals; what is described here
-        reflects the lived experience of the authors and contributors, not clinical guidance.
-      </p>
-      <p>
-        if you are experiencing distress, trauma responses, or mental health concerns, seek support
-        from a qualified mental health professional; ideally one affirming of plural and
-        dissociative experiences. this site is not a substitute for professional care.
-      </p>
-      <p class="site-credit">
         Created with <a href="https://quartz.jzhao.xyz/">Quartz {quartzVersion}</a> ©{" "}
         {new Date().getFullYear()}
       </p>
     </div>
   )
-  return Disclaimer
+  return Credit
 }) satisfies QuartzComponentConstructor

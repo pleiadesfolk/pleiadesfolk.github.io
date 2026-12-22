@@ -8,12 +8,12 @@
 import { loadQuartzConfig, loadQuartzLayout } from "./quartz/plugins/loader/config-loader"
 import { DesktopOnly, MobileOnly } from "./quartz/components"
 import { PageTypes } from "./quartz/plugins"
-import { SiteBar, SiteDisclaimer, SiteHome } from "./quartz/components/SiteChrome"
+import { SiteBar, SiteCredit, SiteHome } from "./quartz/components/SiteChrome"
 
 const bar = SiteBar()
 const home = DesktopOnly(SiteHome())
-const disclaimerDesktop = DesktopOnly(SiteDisclaimer())
-const disclaimerMobile = MobileOnly(SiteDisclaimer())
+const creditDesktop = DesktopOnly(SiteCredit())
+const creditMobile = MobileOnly(SiteCredit())
 
 type Layout = { left?: unknown[]; beforeBody?: unknown[]; footer?: unknown[] }
 
@@ -23,10 +23,10 @@ function addSiteChrome<T extends Layout>(layout: T): T {
     // Gradient bar (fixed to the top of the window by CSS).
     beforeBody: [bar, ...(layout.beforeBody ?? [])],
     // Desktop: link back to the handbook at the top of the sidebar, and the
-    // disclaimer + credit at the bottom of it.
-    left: [home, ...(layout.left ?? []), disclaimerDesktop],
-    // Phones have no sidebar, so the disclaimer goes at the end of the page.
-    footer: [...(layout.footer ?? []), disclaimerMobile],
+    // Quartz credit at the bottom of it.
+    left: [home, ...(layout.left ?? []), creditDesktop],
+    // Phones have no sidebar, so the credit goes at the end of the page.
+    footer: [...(layout.footer ?? []), creditMobile],
   }
 }
 

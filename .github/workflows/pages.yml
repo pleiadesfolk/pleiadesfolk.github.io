@@ -3,6 +3,10 @@
 #   - the Obsidian vault (notes/) via Quartz -> plurality.systems/notes/
 #
 # One-time setup: repo Settings -> Pages -> Source -> "GitHub Actions".
+#
+# /notes/ is password-protected. The password is the NOTES_PASSWORD secret
+# (repo Settings -> Secrets and variables -> Actions). If that secret isn't
+# set, /notes/ is left out of the site entirely rather than published unlocked.
 
 name: Build and deploy site
 
@@ -29,6 +33,8 @@ env:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      NOTES_PASSWORD: ${{ secrets.NOTES_PASSWORD }}
     steps:
       - uses: actions/checkout@v4
 
@@ -42,28 +48,37 @@ jobs:
         env:
           JEKYLL_ENV: production
 
-      # ---- Quartz: notes/ vault ----
+      # ---- Quartz: notes/ vault (only when a password is set) ----
+      - name: Skip /notes/ (no password set)
+        if: env.NOTES_PASSWORD == ''
+        run: echo "::warning::NOTES_PASSWORD secret is not set, so /notes/ was not published."
       - name: Get Quartz
+        if: env.NOTES_PASSWORD != ''
         uses: actions/checkout@v4
         with:
           repository: jackyzha0/quartz
           ref: ${{ env.QUARTZ_REF }}
           path: .quartz-src
       - uses: actions/setup-node@v4
+        if: env.NOTES_PASSWORD != ''
         with:
           node-version: 24
           cache: npm
           cache-dependency-path: .quartz-src/package-lock.json
       - name: Add vault and config to Quartz
+        if: env.NOTES_PASSWORD != ''
         run: |
           rm -rf .quartz-src/content
           cp -R notes .quartz-src/content
           cp _quartz/quartz.config.yaml .quartz-src/quartz.config.yaml
-          # Site look: layout tweaks, sidebar disclaimer + credit, styles.
+          # Site look: layout tweaks, sidebar credit, styles.
           cp _quartz/quartz.ts .quartz-src/quartz.ts
           cp _quartz/components/SiteChrome.tsx .quartz-src/quartz/components/SiteChrome.tsx
           cp _quartz/custom.scss .quartz-src/quartz/styles/custom.scss
+          # Lock every note with the password (on this copy only).
+          python3 _quartz/add-password.py .quartz-src/content
       - name: Build Quartz site into _site/notes
+        if: env.NOTES_PASSWORD != ''
         working-directory: .quartz-src
         run: |
           npm ci
