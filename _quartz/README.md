@@ -34,7 +34,7 @@ are copies. After editing them, stop the preview (copying while it runs can cras
 them over, then start it again:
 
 ```bash
-cd ~/pleiadesfolk.github.io/_quartz && cp quartz.ts ~/notes/ && cp custom.scss ~/notes/quartz/styles/ && cp components/SiteChrome.tsx ~/notes/quartz/components/
+cd ~/pleiadesfolk.github.io/_quartz && cp quartz.ts ~/notes/ && cp custom.scss ~/notes/quartz/styles/ && cp components/*.tsx ~/notes/quartz/components/ && cp ../assets/gitbook/images/favicon.png ~/notes/quartz/static/icon.png && mkdir -p ~/notes/quartz/og-fonts && cp ../assets/gitbook/fonts/Story_Script/StoryScript-Regular.ttf ../assets/gitbook/fonts/Old_Standard_TT/OldStandardTT-Regular.ttf ~/notes/quartz/og-fonts/
 ```
 
 If the page looks half-updated, hard-refresh it (`Cmd+Shift+R`).

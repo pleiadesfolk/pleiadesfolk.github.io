@@ -71,10 +71,14 @@ jobs:
           rm -rf .quartz-src/content
           cp -R notes .quartz-src/content
           cp _quartz/quartz.config.yaml .quartz-src/quartz.config.yaml
-          # Site look: layout tweaks, sidebar credit, styles.
+          # Site look: layout tweaks, sidebar credit, social images, styles, icon.
           cp _quartz/quartz.ts .quartz-src/quartz.ts
-          cp _quartz/components/SiteChrome.tsx .quartz-src/quartz/components/SiteChrome.tsx
+          cp _quartz/components/*.tsx .quartz-src/quartz/components/
           cp _quartz/custom.scss .quartz-src/quartz/styles/custom.scss
+          cp assets/gitbook/images/favicon.png .quartz-src/quartz/static/icon.png
+          # Heading fonts for the social preview images.
+          mkdir -p .quartz-src/quartz/og-fonts
+          cp assets/gitbook/fonts/Story_Script/StoryScript-Regular.ttf assets/gitbook/fonts/Old_Standard_TT/OldStandardTT-Regular.ttf .quartz-src/quartz/og-fonts/
           # Lock every note with the password (on this copy only).
           python3 _quartz/add-password.py .quartz-src/content
       - name: Build Quartz site into _site/notes

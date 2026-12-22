@@ -36,12 +36,18 @@ require(['gitbook', 'jquery'], function(gitbook, $) {
 
     function setLightTheme(e) {
         if (e && e instanceof Event) e.preventDefault();
-        applyColorTheme(THEME.light);
+        chooseTheme(THEME.light);
     }
 
     function setDarkTheme(e) {
         if (e && e instanceof Event) e.preventDefault();
-        applyColorTheme(THEME.dark);
+        chooseTheme(THEME.dark);
+    }
+
+    // Remember a theme picked with the buttons, so later pages keep it.
+    function chooseTheme(themeId) {
+        gitbook.storage.set('themeChoice', themeId);
+        applyColorTheme(themeId);
     }
 
     function applyColorTheme(themeId) {
@@ -131,12 +137,23 @@ require(['gitbook', 'jquery'], function(gitbook, $) {
         return dark ? THEME.dark : THEME.light;
     }
 
+    // ?embed&theme=light|dark in the address wins, then the visitor's own choice,
+    // then the device setting.
+    function startingTheme() {
+        var params = new URLSearchParams(window.location.search);
+        var asked  = params.has('embed') ? THEME[params.get('theme')] : undefined;
+        if (asked !== undefined) return asked;
+
+        var chosen = gitbook.storage.get('themeChoice', null);
+        return chosen === THEME.light || chosen === THEME.dark ? chosen : systemTheme();
+    }
+
     function init(config) {
         var stored = gitbook.storage.get('fontState', {});
         fontState = {
             size:   stored.size   != null ? stored.size   : (config.size || 2),
             family: stored.family != null ? stored.family : 0,
-            theme:  systemTheme()
+            theme:  startingTheme()
         };
         update();
     }
@@ -147,7 +164,7 @@ require(['gitbook', 'jquery'], function(gitbook, $) {
 
         if (window.matchMedia) {
             window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function() {
-                applyColorTheme(systemTheme());
+                applyColorTheme(startingTheme());
             });
         }
     });

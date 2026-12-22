@@ -9,6 +9,8 @@ import { loadQuartzConfig, loadQuartzLayout } from "./quartz/plugins/loader/conf
 import { DesktopOnly, MobileOnly } from "./quartz/components"
 import { PageTypes } from "./quartz/plugins"
 import { SiteBar, SiteCredit, SiteHome } from "./quartz/components/SiteChrome"
+import { CustomOgImages } from "@quartz-community/og-image"
+import { ogImage } from "./quartz/components/OgImage"
 
 const bar = SiteBar()
 const home = DesktopOnly(SiteHome())
@@ -45,5 +47,10 @@ config.plugins.emitters = config.plugins.emitters.map((emitter) =>
   emitter.name === "PageTypeDispatcher"
     ? PageTypes.PageTypeDispatcher({ defaults: layout.defaults, byPageType: layout.byPageType })
     : emitter,
+)
+
+// Social preview images with the main site's headings (see components/OgImage.tsx).
+config.plugins.emitters = config.plugins.emitters.map((emitter) =>
+  emitter.name === "CustomOgImages" ? CustomOgImages({ imageStructure: ogImage }) : emitter,
 )
 export default config
