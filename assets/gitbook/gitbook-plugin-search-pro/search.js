@@ -97,7 +97,10 @@ require([
                 results.push({
                     url: page,
                     title: INDEX_DATA[page].title,
-                    body: INDEX_DATA[page].body.substr(Math.max(0, index - 50), MAX_DESCRIPTION_SIZE).replace(new RegExp('(' + escapeReg(keyword) + ')', 'gi'), '<span class="search-highlight-keyword">$1</span>')
+                    body: INDEX_DATA[page].body.substr(Math.max(0, index - 50), MAX_DESCRIPTION_SIZE)
+                        // don't leave half a glyph or emoji at either end
+                        .replace(/^[\uDC00-\uDFFF]|[\uD800-\uDBFF]$/g, '')
+                        .replace(new RegExp('(' + escapeReg(keyword) + ')', 'gi'), '<span class="search-highlight-keyword">$1</span>')
                 });
             }
         }
@@ -132,6 +135,9 @@ require([
             var url = state.basePath + "/assets/search_plus_index.json";
             $.getJSON(url).then(function(data) {
                 INDEX_DATA = data;
+                // ?h= is an article opened from the results: the search bar is filled in,
+                // but don't cover the article unless someone has started a search
+                if (/[?&]h=/.test(location.search) && !$body.hasClass('with-search')) return;
                 handleUpdate();
             });
         }
@@ -195,6 +201,8 @@ require([
 
     // 高亮文本
     var highLightPageInner = function(keyword) {
+        // This runs twice when a page loads, so clear the first set of highlights
+        $('.page-inner').unmark();
         $('.page-inner').mark(keyword, {
             'ignoreJoiners': true,
             'acrossElements': true,

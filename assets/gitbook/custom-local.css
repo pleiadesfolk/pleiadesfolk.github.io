@@ -972,3 +972,39 @@ a:has(.logo) {
 :where(.book:not(.color-theme-2)) .markdown-section blockquote.block-danger {
     background-color: #f9dbe4;
 }
+
+/* Search page: a rounded search bar, in place of the box between two lines */
+#book-search-input-inside {
+    padding: 0;
+    border: 0;
+}
+
+#book-search-input-inside input {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 9px 20px;
+    border-color: var(--page-line, #777777);
+    border-radius: 999px;
+}
+
+#book-search-input-inside input:focus {
+    border-color: var(--button-blue);
+}
+
+/* Highlighted search words, in the results and on the pages they open (mark).
+   Dark text in both modes */
+.book .search-highlight-keyword,
+.book mark[data-markjs] {
+    padding: 0.5px 5px;
+    background: #ffdd00 !important;
+    color: #222222 !important;
+}
+
+/* Toki pona glyphs in search. The results are plain text without the .sitelen spans,
+   so the glyph font comes second here: it's only used for what IBM Plex Sans lacks. */
+.book .book-summary #book-search-input input,
+#book-search-input-inside input,
+#book-search-results .search-results-title,
+#book-search-results .search-results-item p {
+    font-family: 'IBM Plex Sans', 'sitelen seli kiwen mono asuki', sans-serif;
+}
